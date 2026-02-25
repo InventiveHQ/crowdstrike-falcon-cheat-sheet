@@ -1,0 +1,190 @@
+{
+  "name": "CrowdStrike Falcon Exclusions - Exchange Server",
+  "description": "Pre-built exclusion template for Microsoft Exchange Server environments. Covers mailbox databases, transport queues, logging, and Exchange service processes.",
+  "version": "1.0.0",
+  "author": "Inventive HQ (https://inventivehq.com)",
+  "exclusions": {
+    "path_exclusions": [
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\*",
+        "description": "Exchange Server 2016/2019 installation directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Mailbox\\*",
+        "description": "Mailbox database files"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\TransportRoles\\data\\Queue\\*",
+        "description": "Transport queue database (mail.que)"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\TransportRoles\\data\\SenderReputation\\*",
+        "description": "Sender reputation data"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\TransportRoles\\data\\IpFilter\\*",
+        "description": "IP filter data"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\TransportRoles\\Logs\\*",
+        "description": "Transport log files"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Logging\\*",
+        "description": "Exchange general logging directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Bin\\Search\\*",
+        "description": "Exchange search / content index"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\FIP-FS\\*",
+        "description": "Forefront protection scan engine"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\ClientAccess\\*",
+        "description": "Client Access services (OWA, ECP, EWS)"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\GroupMetrics\\*",
+        "description": "Group Metrics data"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft\\Exchange Server\\V15\\UnifiedMessaging\\*",
+        "description": "Unified Messaging files"
+      },
+      {
+        "pattern": "C:\\ExchangeDBs\\*",
+        "description": "Common custom mailbox database path"
+      },
+      {
+        "pattern": "C:\\ExchangeLogs\\*",
+        "description": "Common custom Exchange log path"
+      },
+      {
+        "pattern": "C:\\inetpub\\logs\\LogFiles\\*",
+        "description": "IIS log files (Exchange web services)"
+      },
+      {
+        "pattern": "C:\\inetpub\\temp\\IIS Temporary Compressed Files\\*",
+        "description": "IIS temporary compressed content"
+      },
+      {
+        "pattern": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\\*",
+        "description": "ASP.NET temporary files used by Exchange"
+      }
+    ],
+    "file_extension_exclusions": [
+      {
+        "extension": "*.edb",
+        "description": "Exchange database files"
+      },
+      {
+        "extension": "*.log",
+        "description": "Exchange transaction logs (applied to Exchange directories only)"
+      },
+      {
+        "extension": "*.chk",
+        "description": "Exchange checkpoint files"
+      },
+      {
+        "extension": "*.jrs",
+        "description": "Exchange reserved log files"
+      },
+      {
+        "extension": "*.que",
+        "description": "Transport queue database"
+      },
+      {
+        "extension": "*.config",
+        "description": "Exchange XML configuration files"
+      }
+    ],
+    "process_exclusions": [
+      {
+        "process": "EdgeTransport.exe",
+        "description": "Exchange Edge Transport service"
+      },
+      {
+        "process": "MSExchangeTransport.exe",
+        "description": "Exchange Transport service"
+      },
+      {
+        "process": "MSExchangeFrontendTransport.exe",
+        "description": "Exchange Frontend Transport"
+      },
+      {
+        "process": "MSExchangeDelivery.exe",
+        "description": "Exchange Mailbox Transport Delivery"
+      },
+      {
+        "process": "MSExchangeSubmission.exe",
+        "description": "Exchange Mailbox Transport Submission"
+      },
+      {
+        "process": "Microsoft.Exchange.Store.Service.exe",
+        "description": "Exchange Information Store"
+      },
+      {
+        "process": "Microsoft.Exchange.Store.Worker.exe",
+        "description": "Exchange Store Worker process"
+      },
+      {
+        "process": "MSExchangeRepl.exe",
+        "description": "Exchange Replication service (DAG)"
+      },
+      {
+        "process": "MSExchangeMailboxAssistants.exe",
+        "description": "Exchange Mailbox Assistants"
+      },
+      {
+        "process": "MSExchangeIS.exe",
+        "description": "Exchange Information Store (legacy)"
+      },
+      {
+        "process": "Microsoft.Exchange.Search.Service.exe",
+        "description": "Exchange Search service"
+      },
+      {
+        "process": "Microsoft.Exchange.EdgeSyncSvc.exe",
+        "description": "Exchange EdgeSync service"
+      },
+      {
+        "process": "Microsoft.Exchange.AntispamUpdateSvc.exe",
+        "description": "Exchange Anti-Spam Update"
+      },
+      {
+        "process": "Microsoft.Exchange.Diagnostics.Service.exe",
+        "description": "Exchange Diagnostics"
+      },
+      {
+        "process": "Microsoft.Exchange.Directory.TopologyService.exe",
+        "description": "Exchange AD Topology"
+      },
+      {
+        "process": "Microsoft.Exchange.RpcClientAccess.Service.exe",
+        "description": "Exchange RPC Client Access"
+      },
+      {
+        "process": "MSExchangeHMHost.exe",
+        "description": "Exchange Health Manager"
+      },
+      {
+        "process": "noderunner.exe",
+        "description": "Exchange Search indexing node"
+      },
+      {
+        "process": "w3wp.exe",
+        "description": "IIS worker process (OWA, ECP, EWS, ActiveSync)"
+      },
+      {
+        "process": "UmService.exe",
+        "description": "Exchange Unified Messaging"
+      },
+      {
+        "process": "UmWorkerProcess.exe",
+        "description": "Exchange UM Worker"
+      }
+    ]
+  }
+}

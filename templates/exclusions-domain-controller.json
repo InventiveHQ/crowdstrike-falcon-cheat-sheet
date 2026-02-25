@@ -1,0 +1,142 @@
+{
+  "name": "CrowdStrike Falcon Exclusions - Domain Controller",
+  "description": "Pre-built exclusion template for Active Directory Domain Controllers. Covers NTDS, SYSVOL, DNS, Group Policy, and core AD processes.",
+  "version": "1.0.0",
+  "author": "Inventive HQ (https://inventivehq.com)",
+  "exclusions": {
+    "path_exclusions": [
+      {
+        "pattern": "C:\\Windows\\NTDS\\*",
+        "description": "AD database (NTDS.dit), logs, and temp files"
+      },
+      {
+        "pattern": "C:\\Windows\\SYSVOL\\*",
+        "description": "SYSVOL share (Group Policy, scripts, replication)"
+      },
+      {
+        "pattern": "C:\\Windows\\SYSVOL_DFSR\\*",
+        "description": "DFSR staging for SYSVOL replication"
+      },
+      {
+        "pattern": "C:\\Windows\\Netlogon\\*",
+        "description": "NETLOGON share (logon scripts)"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\dns\\*",
+        "description": "DNS zone files and logs"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\dhcp\\*",
+        "description": "DHCP database and logs (if co-located)"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\GroupPolicy\\*",
+        "description": "Local Group Policy cache"
+      },
+      {
+        "pattern": "C:\\Windows\\PolicyDefinitions\\*",
+        "description": "ADMX/ADML policy definitions"
+      },
+      {
+        "pattern": "C:\\Windows\\debug\\*",
+        "description": "Netlogon debug logs"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\Ntfrs\\*",
+        "description": "NTFRS (legacy File Replication Service) data"
+      },
+      {
+        "pattern": "C:\\System Volume Information\\DFSR\\*",
+        "description": "DFS Replication staging and conflict data"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\config\\*",
+        "description": "Registry hive files"
+      },
+      {
+        "pattern": "%SystemRoot%\\System32\\Lsass.exe",
+        "description": "LSASS executable path (explicit)"
+      }
+    ],
+    "file_extension_exclusions": [
+      {
+        "extension": "*.dit",
+        "description": "AD database file (NTDS.dit)"
+      },
+      {
+        "extension": "*.pat",
+        "description": "AD patch files"
+      },
+      {
+        "extension": "*.edb",
+        "description": "ESE database files (AD, DNS)"
+      },
+      {
+        "extension": "*.log",
+        "description": "AD/DNS transaction logs (applied to NTDS/DNS directories only)"
+      },
+      {
+        "extension": "*.chk",
+        "description": "AD checkpoint files"
+      },
+      {
+        "extension": "*.jrs",
+        "description": "AD reserved log files"
+      },
+      {
+        "extension": "*.dns",
+        "description": "DNS zone files"
+      }
+    ],
+    "process_exclusions": [
+      {
+        "process": "lsass.exe",
+        "description": "Local Security Authority Subsystem Service"
+      },
+      {
+        "process": "ntfrs.exe",
+        "description": "NT File Replication Service (legacy SYSVOL replication)"
+      },
+      {
+        "process": "dfsr.exe",
+        "description": "DFS Replication service (modern SYSVOL replication)"
+      },
+      {
+        "process": "dns.exe",
+        "description": "Microsoft DNS Server service"
+      },
+      {
+        "process": "ntdsutil.exe",
+        "description": "AD DS utility (maintenance, authoritative restore)"
+      },
+      {
+        "process": "dssite.msc",
+        "description": "AD Sites and Services snap-in"
+      },
+      {
+        "process": "ismserv.exe",
+        "description": "Intersite Messaging service"
+      },
+      {
+        "process": "Microsoft.ActiveDirectory.WebServices.exe",
+        "description": "Active Directory Web Services"
+      },
+      {
+        "process": "dfsrs.exe",
+        "description": "DFS Replication service (alternate name)"
+      },
+      {
+        "process": "KdsSvc.dll",
+        "description": "Key Distribution Service (gMSA)"
+      },
+      {
+        "process": "w32tm.exe",
+        "description": "Windows Time service (PDC emulator)"
+      },
+      {
+        "process": "vssadmin.exe",
+        "description": "Volume Shadow Copy admin (AD backups)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "CrowdStrike Falcon Exclusions - SQL Server",
+  "description": "Pre-built exclusion template for Microsoft SQL Server environments. Apply to host groups running SQL Server to reduce false positives and performance impact.",
+  "version": "1.0.0",
+  "author": "Inventive HQ (https://inventivehq.com)",
+  "exclusions": {
+    "path_exclusions": [
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\*",
+        "description": "SQL Server installation directory"
+      },
+      {
+        "pattern": "C:\\Program Files (x86)\\Microsoft SQL Server\\*",
+        "description": "SQL Server 32-bit components"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\MSSQL*.MSSQLSERVER\\MSSQL\\DATA\\*",
+        "description": "Default instance data directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\MSSQL*.MSSQLSERVER\\MSSQL\\Log\\*",
+        "description": "Default instance log directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\MSSQL*.MSSQLSERVER\\MSSQL\\Backup\\*",
+        "description": "Default instance backup directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\MSSQL*.MSSQLSERVER\\OLAP\\*",
+        "description": "Analysis Services (SSAS) data directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\MSRS*.MSSQLSERVER\\Reporting Services\\*",
+        "description": "Reporting Services (SSRS) directory"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft SQL Server\\*\\DTS\\*",
+        "description": "Integration Services (SSIS) directory"
+      },
+      {
+        "pattern": "C:\\Windows\\Temp\\*.mdf",
+        "description": "TempDB data files (default temp location)"
+      },
+      {
+        "pattern": "C:\\Windows\\Temp\\*.ldf",
+        "description": "TempDB log files (default temp location)"
+      },
+      {
+        "pattern": "C:\\Windows\\Temp\\*.ndf",
+        "description": "TempDB secondary data files"
+      }
+    ],
+    "file_extension_exclusions": [
+      {
+        "extension": "*.mdf",
+        "description": "SQL Server primary data files"
+      },
+      {
+        "extension": "*.ldf",
+        "description": "SQL Server transaction log files"
+      },
+      {
+        "extension": "*.ndf",
+        "description": "SQL Server secondary data files"
+      },
+      {
+        "extension": "*.bak",
+        "description": "SQL Server backup files"
+      },
+      {
+        "extension": "*.trn",
+        "description": "SQL Server transaction log backups"
+      },
+      {
+        "extension": "*.trc",
+        "description": "SQL Server trace files"
+      },
+      {
+        "extension": "*.xel",
+        "description": "SQL Server Extended Events files"
+      }
+    ],
+    "process_exclusions": [
+      {
+        "process": "sqlservr.exe",
+        "description": "SQL Server Database Engine"
+      },
+      {
+        "process": "sqlagent.exe",
+        "description": "SQL Server Agent"
+      },
+      {
+        "process": "sqlwriter.exe",
+        "description": "SQL Server VSS Writer"
+      },
+      {
+        "process": "sqlbrowser.exe",
+        "description": "SQL Server Browser Service"
+      },
+      {
+        "process": "sqlceip.exe",
+        "description": "SQL Server CEIP Service"
+      },
+      {
+        "process": "fdhost.exe",
+        "description": "SQL Full-Text Filter Daemon Host"
+      },
+      {
+        "process": "fdlauncher.exe",
+        "description": "SQL Full-Text Filter Daemon Launcher"
+      },
+      {
+        "process": "msmdsrv.exe",
+        "description": "SQL Server Analysis Services"
+      },
+      {
+        "process": "ReportingServicesService.exe",
+        "description": "SQL Server Reporting Services"
+      },
+      {
+        "process": "MsDtsSrvr.exe",
+        "description": "SQL Server Integration Services"
+      },
+      {
+        "process": "DTExec.exe",
+        "description": "SSIS package execution utility"
+      },
+      {
+        "process": "SQLPS.exe",
+        "description": "SQL Server PowerShell"
+      }
+    ]
+  }
+}

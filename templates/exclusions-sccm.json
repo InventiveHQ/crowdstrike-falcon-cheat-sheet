@@ -1,0 +1,144 @@
+{
+  "name": "CrowdStrike Falcon Exclusions - SCCM / ConfigMgr",
+  "description": "Pre-built exclusion template for Microsoft System Center Configuration Manager (SCCM / ConfigMgr) environments. Apply to both SCCM site servers and clients.",
+  "version": "1.0.0",
+  "author": "Inventive HQ (https://inventivehq.com)",
+  "exclusions": {
+    "path_exclusions": [
+      {
+        "pattern": "C:\\Windows\\CCM\\*",
+        "description": "SCCM client installation directory"
+      },
+      {
+        "pattern": "C:\\Windows\\ccmsetup\\*",
+        "description": "SCCM client setup directory"
+      },
+      {
+        "pattern": "C:\\Windows\\ccmcache\\*",
+        "description": "SCCM client cache (package downloads)"
+      },
+      {
+        "pattern": "C:\\Windows\\CCM\\Logs\\*",
+        "description": "SCCM client log files"
+      },
+      {
+        "pattern": "C:\\Windows\\CCM\\Inventory\\*",
+        "description": "SCCM hardware/software inventory data"
+      },
+      {
+        "pattern": "C:\\Windows\\CCM\\SoftwareDistribution\\*",
+        "description": "SCCM software distribution cache"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft Configuration Manager\\*",
+        "description": "SCCM site server installation"
+      },
+      {
+        "pattern": "C:\\Program Files\\SMS_CCM\\*",
+        "description": "Legacy SCCM client path"
+      },
+      {
+        "pattern": "C:\\SCCMContentLib\\*",
+        "description": "SCCM content library (distribution point)"
+      },
+      {
+        "pattern": "C:\\SMS_DP$\\*",
+        "description": "SCCM distribution point package share"
+      },
+      {
+        "pattern": "C:\\SMSPKG*\\*",
+        "description": "SCCM package share directories"
+      },
+      {
+        "pattern": "C:\\SMSSIG$\\*",
+        "description": "SCCM content signatures"
+      },
+      {
+        "pattern": "C:\\RemoteInstall\\*",
+        "description": "SCCM PXE/WDS remote installation"
+      },
+      {
+        "pattern": "C:\\Program Files\\Update Services\\*",
+        "description": "WSUS content (used by SCCM SUP role)"
+      },
+      {
+        "pattern": "C:\\WSUS\\*",
+        "description": "WSUS content storage"
+      },
+      {
+        "pattern": "C:\\inetpub\\*",
+        "description": "IIS directories used by SCCM"
+      },
+      {
+        "pattern": "C:\\Windows\\System32\\inetsrv\\*",
+        "description": "IIS runtime components"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft Configuration Manager\\inboxes\\*",
+        "description": "SCCM site server inboxes"
+      },
+      {
+        "pattern": "C:\\Program Files\\Microsoft Configuration Manager\\Logs\\*",
+        "description": "SCCM site server logs"
+      }
+    ],
+    "process_exclusions": [
+      {
+        "process": "CcmExec.exe",
+        "description": "SCCM client agent (SMS Agent Host)"
+      },
+      {
+        "process": "ccmsetup.exe",
+        "description": "SCCM client setup/installer"
+      },
+      {
+        "process": "smsexec.exe",
+        "description": "SMS Executive service (site server)"
+      },
+      {
+        "process": "smssqlbkup.exe",
+        "description": "SCCM SQL backup task"
+      },
+      {
+        "process": "smswriter.exe",
+        "description": "SCCM VSS Writer"
+      },
+      {
+        "process": "sitecomp.exe",
+        "description": "SCCM Site Component Manager"
+      },
+      {
+        "process": "hman.exe",
+        "description": "SCCM Hierarchy Manager"
+      },
+      {
+        "process": "despoolr.exe",
+        "description": "SCCM Despooler"
+      },
+      {
+        "process": "replmgr.exe",
+        "description": "SCCM Replication Manager"
+      },
+      {
+        "process": "distmgr.exe",
+        "description": "SCCM Distribution Manager"
+      },
+      {
+        "process": "sender.exe",
+        "description": "SCCM Sender"
+      },
+      {
+        "process": "scheduler.exe",
+        "description": "SCCM Scheduler"
+      },
+      {
+        "process": "w3wp.exe",
+        "description": "IIS worker process (SCCM management/distribution points)"
+      },
+      {
+        "process": "tsmanager.exe",
+        "description": "SCCM Task Sequence Manager"
+      }
+    ]
+  }
+}
